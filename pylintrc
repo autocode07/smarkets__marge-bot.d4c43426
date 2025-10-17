@@ -1,0 +1,20 @@
+[MESSAGE CONTROL]
+disable=missing-docstring,invalid-name,dangerous-default-value
+
+
+[TYPECHECK]
+ignored-classes=Popen
+
+[FORMAT]
+max-line-length=110
+
+[DESIGN]
+max-attributes=15
+
+[REPORTS]
+output-format=parseable
+files-output=no
+reports=no
+
+[VARIABLES]
+dummy-variables-rgx=_+$|(_[a-zA-Z0-9_]*[a-zA-Z0-9]+?$)|dummy
