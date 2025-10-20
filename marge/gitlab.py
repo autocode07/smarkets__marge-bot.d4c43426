@@ -54,19 +54,6 @@ class Api(object):
 
         raise error(response.status_code, err_message)
 
-    def collect_all_pages(self, get_command):
-        result = []
-        fetch_again, page_no = True, 1
-        while fetch_again:
-            page = self.call(get_command.for_page(page_no))
-            if page:
-                result.extend(page)
-                page_no += 1
-            else:
-                fetch_again = False
-
-        return result
-
     def version(self):
         response = self.call(GET('/version'))
         return Version.parse(response['version'])
