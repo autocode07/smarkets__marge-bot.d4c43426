@@ -6,9 +6,6 @@ import requests
 
 
 class Api(object):
-    def __init__(self, gitlab_url, auth_token):
-        self._auth_token = auth_token
-        self._api_base_url = gitlab_url.rstrip('/') + '/api/v4'
 
     def call(self, command, sudo=None):
         method = command.method
@@ -53,6 +50,9 @@ class Api(object):
             err_message = response.reason
 
         raise error(response.status_code, err_message)
+    def __init__(self, gitlab_url, auth_token):
+        self._auth_token = auth_token
+        self._api_base_url = gitlab_url.rstrip('/') + '/api/v4'
 
     def collect_all_pages(self, get_command):
         result = []
